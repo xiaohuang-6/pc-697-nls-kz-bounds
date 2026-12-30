@@ -1,0 +1,65 @@
+{
+  "schema": "pc-697-t4/1",
+  "theorem": "Exact d=2,3 KZ collision algebra, certified C_i / j_M^*, exact I_ZT(3/2^-) = 3*I(3/2) boundary-layer proof, and 2D elliptic kernel",
+  "symbolic_checks_passed": true,
+  "exponents": {
+    "d3_alpha_M": "7/6",
+    "d3_alpha_E": "3/2",
+    "d3_locality_window": "(1, 5/4)",
+    "d3_mass_KZ_margin": "1/12",
+    "d3_energy_KZ_IR_excess": "1/4",
+    "d2_alpha_M": "2/3",
+    "d2_alpha_E": "1",
+    "d3_direct_log_exponent": "-1/3"
+  },
+  "inverse_cascade_constants": {
+    "Ci_hypergeometric_80dps": "0.075774044664844235399721759139175966",
+    "Ci_2208_09279_printed": "0.075774045",
+    "Ci_rel_diff_vs_printed": "4.42309455807e-9",
+    "IZT_prime_7_6_from_hyper": "-8.8485145238317270067555216835686863",
+    "IZT_prime_7_6_2d_quad": "-8.848514523822795",
+    "IZT_prime_rel_err_quad_vs_hyper": "1.009435734e-12",
+    "Ci_2d_quad": "0.075774044664869731743",
+    "jM_star_CDG_1_over_8pi4_Ci3": "2.9495048412772423355851738945228954"
+  },
+  "direct_cascade_boundary_layer": {
+    "I_3_2_exact_formula": "-4*pi + 16*ln(2)",
+    "I_3_2_value": "-1.4760157254000480031748595897871864",
+    "IZT_3_2_minus_exact_formula": "3*(-4*pi + 16*ln(2)) = -12*pi + 48*ln(2)",
+    "IZT_3_2_minus_value": "-4.4280471762001440095245787693615593",
+    "IZT_3_2_minus_1d_quad": "-4.4280471762001440095245787693615593",
+    "boundary_layer_abs_err": "8.433758355e-81",
+    "ratio_IZT_32_minus_over_I_32": "3",
+    "Cd_from_I_32": "0.075752420452008068909066715863",
+    "Cd_from_IZT_32_minus_exact": "0.0525237947797493981034296598181",
+    "Cd_from_minus_4p42": "0.0525556508870801376133929922901",
+    "Cd_2208_09279_and_2610_19935_printed": "0.0526",
+    "Cd_exact_rel_diff_vs_0p0526": "0.00145087042111",
+    "Cd_I32_rel_diff_vs_0p0526": "0.440160084639",
+    "factor_ln_omega_vs_ln_k": "1.259921049894873164767211",
+    "d3_IR_log_coeff_A_IR": "-4.0"
+  },
+  "kernel_2d": {
+    "formula": "W_{2D}(w1,w2,w3,w4) = K(min(w1*w2,w3*w4)/max(w1*w2,w3*w4)) / (pi*sqrt(max(w1*w2,w3*w4)))",
+    "homogeneity": "-1",
+    "sample_W2D_1_2_0p7_2p3": "0.510641104257435052134840279885",
+    "ir_limit_o1_1_o2_2": "0.353553390593273762200422181052",
+    "ir_check_err_at_1e_m30": "1.325825215e-31"
+  },
+  "double_check_points": {
+    "Ci_hyper": "0.0757740446648442353997217591392",
+    "IZT_prime_7_6": "-8.84851452383172700675552168357",
+    "jM_star": "2.94950484127724233558517389452",
+    "I_3_2": "-1.47601572540004800317485958979",
+    "IZT_3_2_minus": "-4.42804717620014400952457876936",
+    "Cd_IZT_3_2_minus": "0.0525237947797493981034296598181",
+    "A_IR_3d": "-4.0",
+    "W2D_sample": "0.510641104257435052134840279885"
+  },
+  "sources": [
+    "arXiv:2208.00947v2 Eqs. (1.2), (4.3)-(4.11), Lemma 4.1, Sec. 7.4",
+    "arXiv:2208.09279v4 Eqs. (10), (12), (A7)-(A19), Fig. S1",
+    "arXiv:2610.19935v1 Eq. (1)-(3)",
+    "arXiv:2610.34359v1 Eq. (1.4)"
+  ]
+}

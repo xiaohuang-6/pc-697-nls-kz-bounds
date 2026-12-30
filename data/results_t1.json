@@ -1,0 +1,170 @@
+{
+  "schema": "pc-697-t1/1",
+  "theorem": "Unconditional weak-nonlinearity barrier sigma^3 << nu << sigma^2 for all forcing",
+  "symbolic_checks_passed": true,
+  "exact_constants": {
+    "c_sharp_unit": "0.5000000000000000000000000000000000000000",
+    "c_weak_unit_inv_phi2": "0.3819660112501051517954131656343618822797",
+    "sharp_over_weak_z0": "1.309016994374947424102293417182819058860",
+    "dxi_du_formula": "2 * eps_wa^2 * (eps_wa + eps_ke) / (C_g * (u + eps_wa + eps_ke)^2)",
+    "xi_inf_limit_unit": "1.0000000000000000000",
+    "admissible_power_law_window_alpha0": "(2, 3)"
+  },
+  "max_quad_residual_arb": "0",
+  "max_xi_identity_diff_arb": "0",
+  "saturation_check": {
+    "z": "10.00000000",
+    "k2_star": "3.31662479035539984911493",
+    "lhs_minus_rhs_12": "0e-81",
+    "lhs_minus_rhs_13": "0e-81",
+    "x_minus_xmin": "0e-78"
+  },
+  "sensitivity_142": {
+    "slope_z_1e_m20": "0.20000000000000000000",
+    "slope_exact": "0.2",
+    "xi_limit_z_1e20": "0.49999999982322330473",
+    "xi_limit_exact": "0.5"
+  },
+  "z_table_unit_params": [
+    {
+      "z_sigma3_over_nu": "1.00000000000e-12",
+      "eta_star_sharp": "4.99999999999875000000000e-13",
+      "eta_weak_bound": "3.81966011250039904211163e-13",
+      "sharp_over_weak": "1.309016994374844",
+      "xi_star_2_9": "2.49999999999875000000000e-13",
+      "quad_residual": "0e-91"
+    },
+    {
+      "z_sigma3_over_nu": "1.00000000000e-8",
+      "eta_star_sharp": "4.99999998750000006250000e-9",
+      "eta_weak_bound": "3.81966010597629311716399e-9",
+      "sharp_over_weak": "1.309016993338473",
+      "xi_star_2_9": "2.49999998750000007812500e-9",
+      "quad_residual": "0e-88"
+    },
+    {
+      "z_sigma3_over_nu": "0.000100000000000",
+      "eta_star_sharp": "4.99987500624960940234170e-5",
+      "eta_weak_bound": "3.81959486733619933695885e-5",
+      "sharp_over_weak": "1.309006630259858",
+      "xi_star_2_9": "2.49987500781195316601240e-5",
+      "quad_residual": "0e-84"
+    },
+    {
+      "z_sigma3_over_nu": "0.0100000000000",
+      "eta_star_sharp": "0.00498756211208902702192649",
+      "eta_weak_bound": "0.00381315943401835943762500",
+      "sharp_over_weak": "1.307986775374107",
+      "xi_star_2_9": "0.00248757758219459561470174",
+      "quad_residual": "0e-81"
+    },
+    {
+      "z_sigma3_over_nu": "0.100000000000",
+      "eta_star_sharp": "0.0488088481701515469914535",
+      "eta_weak_bound": "0.0375672217930861038273578",
+      "sharp_over_weak": "1.299240290883963",
+      "xi_star_2_9": "0.0238230365969690601709297",
+      "quad_residual": "0e-81"
+    },
+    {
+      "z_sigma3_over_nu": "1.00000000000",
+      "eta_star_sharp": "0.414213562373095048801689",
+      "eta_weak_bound": "0.333333333333333333333333",
+      "sharp_over_weak": "1.242640687119285",
+      "xi_star_2_9": "0.171572875253809902396623",
+      "quad_residual": "0e-80"
+    },
+    {
+      "z_sigma3_over_nu": "10.0000000000",
+      "eta_star_sharp": "2.31662479035539984911493",
+      "eta_weak_bound": "2.06011329583298282734862",
+      "sharp_over_weak": "1.124513294992691",
+      "xi_star_2_9": "0.536675041928920030177013",
+      "quad_residual": "0e-79"
+    },
+    {
+      "z_sigma3_over_nu": "100.000000000",
+      "eta_star_sharp": "9.04987562112089027021926",
+      "eta_weak_bound": "8.64879383712025619579927",
+      "sharp_over_weak": "1.046374302770313",
+      "xi_star_2_9": "0.819002487577582194595615",
+      "quad_residual": "0e-77"
+    },
+    {
+      "z_sigma3_over_nu": "10000.0000000",
+      "eta_star_sharp": "99.0049998750062496094023",
+      "eta_weak_bound": "98.5161014148411901966788",
+      "sharp_over_weak": "1.004962624922665",
+      "xi_star_2_9": "0.980199000024998750078120",
+      "quad_residual": "0e-75"
+    },
+    {
+      "z_sigma3_over_nu": "1000000.00000",
+      "eta_star_sharp": "999.000499999875000062500",
+      "eta_weak_bound": "998.501623501428189050259",
+      "sharp_over_weak": "1.000499625124992",
+      "xi_star_2_9": "0.998001999000000249999875",
+      "quad_residual": "0e-74"
+    }
+  ],
+  "heuristic_vs_unconditional": [
+    {
+      "sigma": "0.1",
+      "sigma_cubed": "0.001000000000000000",
+      "exp_minus_inv_sigma": "4.539992976248485e-5",
+      "ratio_tightening": "22.02646579480672"
+    },
+    {
+      "sigma": "0.05",
+      "sigma_cubed": "0.0001250000000000000",
+      "exp_minus_inv_sigma": "2.061153622438558e-9",
+      "ratio_tightening": "60645.64942622378"
+    },
+    {
+      "sigma": "0.01",
+      "sigma_cubed": "1.000000000000000e-6",
+      "exp_minus_inv_sigma": "3.720075976020836e-44",
+      "ratio_tightening": "2.688117141816135e+37"
+    }
+  ],
+  "issue_2419_audit": [
+    {
+      "n": 16,
+      "exponent_p": "2.083333333333333",
+      "z_sigma3_over_nu": "5.684341886080801e-14",
+      "strong_driving_nu_over_sigma2": "0.06250000000000000",
+      "eta_star_2_4": "2.8421709430403603538e-14",
+      "xi_star_2_9": "1.4210854715201599821e-14",
+      "inv_NF_over_lambda_alpha0": "4.000000000000000"
+    },
+    {
+      "n": 100,
+      "exponent_p": "2.083333333333333",
+      "z_sigma3_over_nu": "1.000000000000000e-22",
+      "strong_driving_nu_over_sigma2": "0.01000000000000000",
+      "eta_star_2_4": "5.0000000000000000000e-23",
+      "xi_star_2_9": "2.5000000000000000000e-23",
+      "inv_NF_over_lambda_alpha0": "10.00000000000000"
+    },
+    {
+      "n": 10000,
+      "exponent_p": "2.083333333333333",
+      "z_sigma3_over_nu": "1.000000000000000e-44",
+      "strong_driving_nu_over_sigma2": "0.0001000000000000000",
+      "eta_star_2_4": "5.0000000000000000000e-45",
+      "xi_star_2_9": "2.5000000000000000000e-45",
+      "inv_NF_over_lambda_alpha0": "100.0000000000000"
+    }
+  ],
+  "double_check_points": {
+    "z_m4": "4.99987500624960940234169937987e-5",
+    "z_1": "0.414213562373095048801688724210",
+    "z_p4": "99.0049998750062496094023416994",
+    "xi_1": "0.171572875253809902396622551581",
+    "xi_p4": "0.980199000024998750078119531660"
+  },
+  "sources": [
+    "arXiv:2306.03251v2 Lemma 1.1 Eqs. (1.2)-(1.3), Theorem 2.2 Eqs. (2.4)/(2.9), Assumption 1 Eq. (2.15), p. 19",
+    "GitHub issue #2419 and review #2426"
+  ]
+}

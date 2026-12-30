@@ -1,0 +1,66 @@
+{
+  "schema": "pc-697-t3/1",
+  "theorem": "Exact Bedrossian <-> Grande-Hani (2407.10711v2) dictionary, Wick gauge invariance, and Theorem 1.2/1.1(ii) overlap map",
+  "symbolic_checks_passed": true,
+  "dictionary": {
+    "amplitude_map": "u_B = (sigma / sqrt(nu)) * v_GH",
+    "box_size_map": "L = 2 * pi * lambda",
+    "lambda_GH": "sigma^3 / nu",
+    "nu_GH": "nu",
+    "T_kin": "nu^2 / sigma^6",
+    "T_for": "1 / nu",
+    "rho_GH": "(nu / sigma^2)^3",
+    "three_param_O1_map": "(lambda, nu_1, nu_2) = (sigma, nu, sigma); balanced slice b = 2a",
+    "wick_phase_shift_freq": "2 * sigma * E||u||_{L^2_lambda}^2 <= 2 * eta -> 0 under (2.4)",
+    "modulus_strictly_invariant": true
+  },
+  "theorem_1_2_disjointness": {
+    "min_rho_formula": "L^{2*delta} (attained at T = L^2)",
+    "covers_strong_driving_rho_to_0": false,
+    "covers_balanced_rho_O1": false,
+    "branch_checks_L_1e6_delta_0p05": {
+      "T_eq_L_delta": "7.9432823472428150207",
+      "T_eq_L": "3981071.7055349725077",
+      "T_eq_L2": "3.9810717055349725077",
+      "T_eq_L_3_minus_delta": "1995262.3149688796014",
+      "min_rho_theorem_1_2": "3.9810717055349725077"
+    }
+  },
+  "theorem_1_1_ii_overlap_d3_generic": {
+    "d_2_feasible": false,
+    "rational_square_torus_feasible": false,
+    "d_3_generic_b_range": "(2 + eps, 3)",
+    "d_3_generic_a_range": "(1 + eps/2, 4/3 + eps/6)",
+    "d_3_generic_p_range_eps0": "(2, 9/4)",
+    "sample_point": {
+      "L": "1e6",
+      "eps": "0.02",
+      "b": "2.50000000000",
+      "a": "1.17000000000000000000000",
+      "p_b_over_a": "2.13675213675213675213675",
+      "lambda_GH": "8.70963589956080637510827e-7",
+      "rho_GH": "0.00131825673855640710204737",
+      "t_max_over_T_for": "0.00100000000000000000000000",
+      "N_F_times_L_alpha0": "36307.805477010134247"
+    }
+  },
+  "issue_2419_in_GH_window": {
+    "kappa_1_3a_minus_b": 11,
+    "kappa_2_b": 25,
+    "d_2_upper_bound_kappa_2": 2,
+    "inside_GH_window": false
+  },
+  "double_check_points": {
+    "min_rho_L1e6_d0p05": "3.98107170553497250770252305088",
+    "sample_a": "1.17000000000000000000000000000",
+    "sample_p": "2.13675213675213675213675213675",
+    "sample_rho_GH": "0.00131825673855640710204737474230",
+    "sample_t_max_over_Tfor": "0.00100000000000000000000000000000"
+  },
+  "sources": [
+    "arXiv:2306.03251v2 Eq. (1.1), Lemma 1.1",
+    "arXiv:2407.10711v2 Eqs. (1.10), (1.15)-(1.27), (2.35), Theorem 1.1, Theorem 1.2",
+    "arXiv:2505.16018v1 (3-mode Lyapunov NESS; no L -> inf limit)",
+    "arXiv:2610.34359v1 (isotropic WKE near f_M; no damping/microscopic limit)"
+  ]
+}

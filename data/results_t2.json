@@ -1,0 +1,102 @@
+{
+  "schema": "pc-697-t2/1",
+  "theorem": "Inconsistency of Conjecture 1(1)+(4) and 1(1)+(5) for D=1-Delta, 2^{-2j/3} typo audit, and hypoviscosity threshold alpha>=1/3",
+  "symbolic_checks_passed": true,
+  "wke_scaling_all_d": {
+    "s_Q": "d - 2/3",
+    "s_E": "d",
+    "power_spectrum_Q_exp": "-1/3",
+    "power_spectrum_E_exp": "-1",
+    "shell_action_W_Q_exp": "+2/3",
+    "shell_action_W_E_exp": "0",
+    "s_star_true": "-1/3",
+    "s_star_literal_typo": "+1/3",
+    "lp_D_sup_on_ball_2": 5
+  },
+  "critical_hypoviscosity_alpha": "1/3",
+  "admissibility_polytope": {
+    "case_I_true_W_plus_2j3": {
+      "requires_alpha": ">= 1/3",
+      "q_F": "1 / (2*alpha - 2/3)",
+      "q_D": "1 / (2 + 2*gamma)",
+      "p_max_weak_freq_at_NF": "alpha + 5/3",
+      "p_max_2_10": "infinity (all p > 2)",
+      "alpha_1_gamma_1_q_F": "3/4",
+      "alpha_1_gamma_1_p_max_NF": "8/3"
+    },
+    "case_II_literal_typo_W_minus_2j3": {
+      "alpha_0_gamma_1_p_max_2_4_and_2_9": "3",
+      "alpha_0_gamma_1_p_max_2_10": "4",
+      "alpha_0_gamma_1_p_max_weak_H": "8/3",
+      "alpha_0_gamma_1_p_max_weak_freq_NF": "9/4",
+      "general_p_max_2_4": "3 + 3*alpha",
+      "general_p_max_weak_freq_NF": "9/4 + 3*alpha/4"
+    }
+  },
+  "polylog_inverse_sums_S_beta": {
+    "0": "2.70241438391931526809537561794",
+    "1/3": "3.36439908284385731627776967551",
+    "1": "5.89132748620590105312119908976",
+    "2": "18.8166129838908987360577912523"
+  },
+  "alpha_threshold_table_J200": [
+    {
+      "alpha": "0",
+      "status": "inconsistent_finite_sum",
+      "dyadic_sum_J200": "2.702414383919315",
+      "q_F_exponent": "none_inconsistent",
+      "p_max_weak_freq_NF": "none_inconsistent",
+      "p_max_2_4_typo_case": "3.0"
+    },
+    {
+      "alpha": "1/6",
+      "status": "inconsistent_finite_sum",
+      "dyadic_sum_J200": "4.847322101863073",
+      "q_F_exponent": "none_inconsistent",
+      "p_max_weak_freq_NF": "none_inconsistent",
+      "p_max_2_4_typo_case": "3.5"
+    },
+    {
+      "alpha": "1/3",
+      "status": "critical_log_divergent",
+      "dyadic_sum_J200": "201.0",
+      "q_F_exponent": "exponential",
+      "p_max_weak_freq_NF": "2.000000000000",
+      "p_max_2_4_typo_case": "4.0"
+    },
+    {
+      "alpha": "1/2",
+      "status": "consistent_supercritical",
+      "dyadic_sum_J200": "5.677645294575553e+20",
+      "q_F_exponent": "3.0",
+      "p_max_weak_freq_NF": "2.166666666666667",
+      "p_max_2_4_typo_case": "4.5"
+    },
+    {
+      "alpha": "1",
+      "status": "consistent_supercritical",
+      "dyadic_sum_J200": "3.120616263897804e+80",
+      "q_F_exponent": "0.75",
+      "p_max_weak_freq_NF": "2.666666666666667",
+      "p_max_2_4_typo_case": "6.0"
+    }
+  ],
+  "direct_cascade_action_sum": {
+    "J_D_100_beta_0": "100.0",
+    "J_D_100_beta_1_3": "35.53777064790289",
+    "J_D_100_asymp_1_3": "36.51596415072474",
+    "J_D_10000_beta_1_3": "785.6389769089159",
+    "J_D_10000_asymp_1_3": "786.7125990628204",
+    "J_D_10000_ratio": "0.9986353057581848"
+  },
+  "double_check_points": {
+    "S_0": "2.70241438391931526809537561794",
+    "S_1": "5.89132748620590105312119908976",
+    "S_2": "18.8166129838908987360577912523",
+    "S_1_3": "3.36439908284385731627776967551"
+  },
+  "sources": [
+    "arXiv:2306.03251v2 p. 19 Eq. (6.1), p. 20 Conjecture 1(1)-(5), p. 21 Appendix A",
+    "arXiv:2610.19935v1 Eq. (3) and Eq. (11)-(13) (hypoviscosity alpha=1)"
+  ]
+}

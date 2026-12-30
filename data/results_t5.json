@@ -1,0 +1,163 @@
+{
+  "schema": "pc-697-t5/1",
+  "theorem": "Shell-vs-modewise extremal polytope, exact 2D/3D lattice-shell asymptotics, Gaussian Wick kurtosis [1,2], and m_6 moment-preserving witness",
+  "symbolic_checks_passed": true,
+  "continuous_shell_densities": {
+    "d2_3_over_4pi": "0.23873241463784300365332564505877154",
+    "d3_7_over_6pi2": "0.11820804758272740001785937374468225"
+  },
+  "lattice_counts_2d": [
+    {
+      "M_lambda_R": 4,
+      "count_A_R": 148,
+      "count_over_VR2": "0.23430523717290609646",
+      "rel_err_vs_3_over_4pi": "0.0185445176000",
+      "peak_over_mean_single": "148.000000000",
+      "peak_over_mean_D4_orbit4": "37.0000000000"
+    },
+    {
+      "M_lambda_R": 8,
+      "count_A_R": 600,
+      "count_over_VR2": "0.23747152416172915182",
+      "rel_err_vs_3_over_4pi": "0.00528160567565",
+      "peak_over_mean_single": "600.000000000",
+      "peak_over_mean_D4_orbit4": "150.000000000"
+    },
+    {
+      "M_lambda_R": 16,
+      "count_A_R": 2412,
+      "count_over_VR2": "0.23865888178253779758",
+      "rel_err_vs_3_over_4pi": "0.000308013704032",
+      "peak_over_mean_single": "2412.00000000",
+      "peak_over_mean_D4_orbit4": "603.000000000"
+    },
+    {
+      "M_lambda_R": 32,
+      "count_A_R": 9644,
+      "count_over_VR2": "0.23855993531413707710",
+      "rel_err_vs_3_over_4pi": "0.000722479701668",
+      "peak_over_mean_single": "9644.00000000",
+      "peak_over_mean_D4_orbit4": "2411.00000000"
+    },
+    {
+      "M_lambda_R": 64,
+      "count_A_R": 38580,
+      "count_over_VR2": "0.23858467193123725722",
+      "rel_err_vs_3_over_4pi": "0.000618863202259",
+      "peak_over_mean_single": "38580.0000000",
+      "peak_over_mean_D4_orbit4": "9645.00000000"
+    },
+    {
+      "M_lambda_R": 128,
+      "count_A_R": 154428,
+      "count_over_VR2": "0.23875164409666347303",
+      "rel_err_vs_3_over_4pi": "8.05481687505e-5",
+      "peak_over_mean_single": "154428.000000",
+      "peak_over_mean_D4_orbit4": "38607.0000000"
+    }
+  ],
+  "lattice_counts_3d": [
+    {
+      "M_lambda_R": 4,
+      "count_A_R": 1852,
+      "count_over_VR3": "0.11665984720758877728",
+      "rel_err_vs_7_over_6pi2": "0.0130972502025",
+      "peak_over_mean_single": "1852.00000000",
+      "peak_over_mean_Oh_orbit6": "308.666666667"
+    },
+    {
+      "M_lambda_R": 8,
+      "count_A_R": 14968,
+      "count_over_VR3": "0.11785668149319578958",
+      "rel_err_vs_7_over_6pi2": "0.00297243797454",
+      "peak_over_mean_single": "14968.0000000",
+      "peak_over_mean_Oh_orbit6": "2494.66666667"
+    },
+    {
+      "M_lambda_R": 16,
+      "count_A_R": 119988,
+      "count_over_VR3": "0.11809683574129456507",
+      "rel_err_vs_7_over_6pi2": "0.000940814468279",
+      "peak_over_mean_single": "119988.000000",
+      "peak_over_mean_Oh_orbit6": "19998.0000000"
+    },
+    {
+      "M_lambda_R": 32,
+      "count_A_R": 960852,
+      "count_over_VR3": "0.11821346802981794579",
+      "rel_err_vs_7_over_6pi2": "4.58551443949e-5",
+      "peak_over_mean_single": "960852.000000",
+      "peak_over_mean_Oh_orbit6": "160142.000000"
+    },
+    {
+      "M_lambda_R": 64,
+      "count_A_R": 7684868,
+      "count_over_VR3": "0.11818351026372570612",
+      "rel_err_vs_7_over_6pi2": "0.000207577398523",
+      "peak_over_mean_single": "7684868.00000",
+      "peak_over_mean_Oh_orbit6": "1280811.33333"
+    }
+  ],
+  "gaussian_wick_kurtosis": {
+    "general_identity": "E||u||_{L^4}^4 = 2*(E||u||_{L^2}^2)^2 + V^{-2}*sum_k (kappa_k - 2)*(E|a_k|^2)^2",
+    "gaussian_exact_kurtosis": "2",
+    "random_phase_identity": "E||u||_{L^4}^4 = 2*(E||u||_{L^2}^2)^2 - V^{-2}*sum_k (E|a_k|^2)^2",
+    "sidon_4mode_exact_verified": true,
+    "random_phase_kurtosis_range": "[1, 2]",
+    "uniform_N_mode_rp_formula": "2 - 1/N",
+    "rp_kurtosis_N_100": "1.990000000000000",
+    "rp_kurtosis_monochromatic": "1"
+  },
+  "moment_preserving_extension_of_1300": {
+    "r2_nodes_4": [
+      "1",
+      "3/2",
+      "5/2",
+      "3"
+    ],
+    "p4_nullspace_m0_m2_m4": [
+      "-1",
+      "2",
+      "-2",
+      "1"
+    ],
+    "p4_m6_shift": "3/2",
+    "r2_nodes_5": [
+      "1",
+      "3/2",
+      "2",
+      "5/2",
+      "3"
+    ],
+    "p5_nullspace_m0_m2_m4_m6": [
+      "1",
+      "-4",
+      "6",
+      "-4",
+      "1"
+    ],
+    "eps_max_from_uniform_1": "1/4",
+    "extremal_weights_zeroing_subannulus": [
+      "5/4",
+      "0",
+      "5/2",
+      "0",
+      "5/4"
+    ],
+    "m8_shift_at_eps_max": "3/8"
+  },
+  "double_check_points": {
+    "rho_2d": "0.238732414637843003653325645059",
+    "rho_3d": "0.118208047582727400017859373745",
+    "count_2d_M16": 2412,
+    "count_2d_M64": 38580,
+    "count_3d_M16": 119988,
+    "count_3d_M32": 960852,
+    "count_3d_M64": 7684868,
+    "eps_max_5": "0.250000000000000000000000000000"
+  },
+  "sources": [
+    "GitHub issue #1300 (Kangqiao Liu, upheld challenge on PC-697)",
+    "arXiv:2306.03251v2 Conjecture 1(3),(5) and Appendix A"
+  ]
+}
