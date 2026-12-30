@@ -278,15 +278,21 @@ int main() {
     const double L = 1e6;
     const double delta = 0.05;
     const double eps = 0.02;
+    const double eta0 = 0.005;
+    const double k1 = 1.0 + 0.5 * eps - eta0;
     const double b = 2.5;
-    const double a = (b + 1.0 + 0.5 * eps) / 3.0;
+    const double a = (b + k1) / 3.0;
     const double p = b / a;
+    const double b6 = 6.0;
+    const double a6 = (b6 + k1) / 3.0;
+    const double p6 = b6 / a6;
     std::cout << "  \"t3\": {\n"
-              << "    \"min_rho_L1e6_d0p05\": " << std::pow(L, 2.0 * delta) << ",\n"
+              << "    \"min_Tkin_over_T_L1e6_d0p05\": " << std::pow(L, 2.0 * delta) << ",\n"
               << "    \"sample_a\": " << a << ",\n"
               << "    \"sample_p\": " << p << ",\n"
+              << "    \"sample_p_b6\": " << p6 << ",\n"
               << "    \"sample_rho_GH\": " << std::pow(L, 3.0 * (2.0 * a - b)) << ",\n"
-              << "    \"sample_t_max_over_Tfor\": " << std::pow(L, 2.0 - b) << "\n"
+              << "    \"sample_t_max_over_Tfor\": " << std::pow(L, 2.0 * k1 - eps - b) << "\n"
               << "  },\n";
 
     // T4 with convergence study N = 8, 16, 32, 64

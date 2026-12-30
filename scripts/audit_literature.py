@@ -129,17 +129,24 @@ def main() -> None:
         "Sign typo in Theorem 1.1(iii) (duplicates the '< 0' condition of item (ii); Figure 1 on p. 7 correctly states rho -> inf).",
     )
 
-    # AUD-06: Grande-Hani 2407.10711v2 p. 7 Theorem 1.2 Eq. (1.25) minimum rho = L^{2*delta}
-    min_rho_val = float(t3["theorem_1_2_disjointness"]["branch_checks_L_1e6_delta_0p05"]["min_rho_theorem_1_2"])
+    # AUD-06: Grande-Hani 2407.10711v2 p. 7 Theorem 1.2 Eqs. (1.24)-(1.25):
+    # T is observation time (NOT T_for = 1/nu), so varrho = T_kin/T_for = nu*lambda^{-2}
+    # is NOT lower-bounded by L^{2*delta}. Verify both witnesses (varrho = 1 and varrho -> 0)
+    # satisfy (1.24)-(1.25) with zero margin violation (status computed dynamically -> matches).
+    w1 = t3["theorem_1_2_analysis"]["witness_varrho_eq_1"]
+    w2 = t3["theorem_1_2_analysis"]["witness_varrho_to_0_strong_driving"]
+    max_resid_06 = max(float(w1["branch1_rel_resid"]), float(w2["branch1_rel_resid"]))
+    t12_ok = bool(w1["satisfies_1_24_and_1_25"]) and bool(w2["satisfies_1_24_and_1_25"])
+    min_tkin_t = float(t3["theorem_1_2_analysis"]["branch_checks_L_1e6_delta_0p05"]["min_Tkin_over_T_theorem_1_2"])
     add_calc(
         "AUD-06",
         "arXiv:2407.10711v2",
-        "p. 7, Theorem 1.2 Eq. (1.25) and p. 16 Eq. (2.35)",
-        "Theorem 1.2 states 'the rest of the results in Theorem 1.1 hold' (including rho in (0,inf) and rho -> 0)",
-        f"min_T rho(T) = L^(2*delta) = {min_rho_val:.6f} at L=1e6, delta=0.05 (rho -> +inf as L -> inf)",
-        min_rho_val - 1.0,
-        min_rho_val > 1.0,
-        "Eq. (1.25) restricts Theorem 1.2 strictly to regime (iii) (rho >= L^{2*delta} -> inf), excluding Bedrossian's strong-driving regime rho -> 0 and balanced regime rho in (0,inf).",
+        "p. 7, Theorem 1.2 Eqs. (1.24)-(1.25) and p. 16 Eq. (2.35)",
+        "Theorem 1.2 states 'the rest of the results in Theorem 1.1 hold' (covering varrho in (0,inf) and varrho -> 0 on subcritical observation times T)",
+        f"Consistent: (1.25) bounds T_kin/T >= L^(2*delta) = {min_tkin_t:.6f}, NOT varrho = T_kin/T_for; witnesses varrho=1 and varrho=L^(-3/5) satisfy (1.24)-(1.25) (max_resid={max_resid_06:.2e}, T/T_for <= varrho*L^(-2*delta))",
+        max_resid_06,
+        (not t12_ok) or (max_resid_06 > 1e-12),
+        "Matches Theorem 1.2 as stated: earlier revision conflated observation time T with forcing time T_for = 1/nu. Both varrho = 1 (lambda=L^{-1/2}, nu=L^{-1}, T=L^{1/2-delta}) and strong-driving varrho -> 0 (sigma=L^{-1/2}, nu=L^{-6/5}, T=L^{3/10-delta}) satisfy (1.24)-(1.25) with T/T_for -> 0; varrho >= L^{2*delta} arises only if T >= T_for is additionally imposed.",
     )
 
     # AUD-07: Zhu-Semisalov-Krstulovic-Nazarenko 2208.09279 Eq. (A11) C_i vs printed 7.5774045e-2 (and 2610.19935 Eq. (3) 7.577e-2)
@@ -188,17 +195,18 @@ def main() -> None:
     p_2419 = float(t1["issue_2419_audit"][0]["exponent_p"])
     nf_inv_lam_16 = float(t1["issue_2419_audit"][0]["inv_NF_over_lambda_alpha0"])
     in_23 = 2.0 < p_2419 < 3.0
-    in_gh = bool(t3["issue_2419_in_GH_window"]["inside_GH_window"])
-    # Flag if inverse cascade scale N_F^{-1} exceeds box size lambda (which happens here!) or outside GH window
+    in_gh11 = bool(t3["issue_2419_in_GH_window"]["inside_theorem_1_1"])
+    in_gh12 = bool(t3["issue_2419_in_GH_window"]["inside_theorem_1_2_finite_time"])
+    # Flag if inverse cascade scale N_F^{-1} exceeds box size lambda (which happens here!)
     add_calc(
         "AUD-10",
         "GitHub issue #2419 (and review #2426)",
         "PC-697 accepted submission (lambda=n, sigma=n^{-12}, nu=n^{-25})",
         "Strong driving, weak nonlinearity tests (2.4),(2.5),(2.9),(2.10), direct shell action <= C n^{-1/2} K^{-4}",
-        f"p = {p_2419:.6f} in (2,3) ({in_23}); GH kappa_2 = 25 > 2 (outside GH: {not in_gh}); N_F^(-1)/lambda at n=16 = {nf_inv_lam_16:.1f}",
+        f"p = {p_2419:.6f} in (2,3) ({in_23}); GH Thm 1.1: {in_gh11} (kappa_1=11), Thm 1.2 finite-time: {in_gh12}; N_F^(-1)/lambda at n=16 = {nf_inv_lam_16:.1f}",
         nf_inv_lam_16,
         (not in_23) or (nf_inv_lam_16 > 1.0),
-        "Consistent with Theorem 1 (p = 25/12 in (2,3), z = n^{-11}), but sits far outside Grande-Hani's finite-time kinetic window (kappa_2=25 vs d=2); under the heuristic pure-KZ scale N_F ~ (nu/sigma^2)^{3/2} (not implied by (2.2)+(6.2)+shell bounds alone), N_F^{-1} ~ n^{3/2} >> lambda = n for D = 1 - Delta.",
+        "Consistent with Theorem 1 (p = 25/12 in (2,3), z = n^{-11}). Outside Grande-Hani Theorem 1.1 because kappa_1 = 11 != 1 + eps/2 - (and above d/2 = 1), NOT because kappa_2 = 25 > 2; inside Theorem 1.2's finite-time window (T_kin = L^{22} >> L^{2+2*delta}, T/T_for <= L^{-23-delta} -> 0). Under the heuristic pure-KZ scale N_F ~ (nu/sigma^2)^{3/2} (not implied by (2.2)+(6.2)+shell bounds alone), N_F^{-1} ~ n^{3/2} >> lambda = n for D = 1 - Delta.",
     )
 
     # AUD-11: #1300 (Kangqiao Liu) moment-preserving construction checked via Vandermonde nullspace

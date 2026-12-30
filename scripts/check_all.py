@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Master verification, C++17 cross-check, manifest check, hygiene check,
-and 36-test adversarial tamper suite for PC-697.
+and 38-test adversarial tamper suite for PC-697.
 """
 from __future__ import annotations
 
@@ -154,13 +154,26 @@ def verify_t2_math(d: dict) -> None:
 def verify_t3_math(d: dict) -> None:
     assert d["symbolic_checks_passed"] is True
     assert d["dictionary"]["modulus_strictly_invariant"] is True
-    assert d["theorem_1_2_disjointness"]["covers_strong_driving_rho_to_0"] is False
-    assert d["theorem_1_2_disjointness"]["covers_balanced_rho_O1"] is False
-    assert abs(float(d["theorem_1_2_disjointness"]["branch_checks_L_1e6_delta_0p05"]["min_rho_theorem_1_2"]) - 1e6 ** 0.1) < 1e-9
-    assert d["theorem_1_1_ii_overlap_d3_generic"]["d_2_feasible"] is False
+    t12 = d["theorem_1_2_analysis"]
+    assert t12["covers_strong_driving_varrho_to_0"] is True
+    assert t12["covers_balanced_varrho_O1"] is True
+    assert t12["reaches_T_ge_Tfor_for_varrho_O1_or_to_0"] is False
+    assert abs(float(t12["branch_checks_L_1e6_delta_0p05"]["min_Tkin_over_T_theorem_1_2"]) - 1e6 ** 0.1) < 1e-9
+    w1 = t12["witness_varrho_eq_1"]
+    w2 = t12["witness_varrho_to_0_strong_driving"]
+    assert w1["satisfies_1_24_and_1_25"] is True and abs(float(w1["varrho_GH"]) - 1.0) < 1e-12
+    assert float(w1["branch1_rel_resid"]) < 1e-70 and float(w1["T_over_Tfor"]) < 1e-2
+    assert w2["satisfies_1_24_and_1_25"] is True and float(w2["varrho_GH"]) < 1e-3
+    assert float(w2["branch1_rel_resid"]) < 1e-70 and float(w2["T_over_Tfor"]) < 1e-5
+    t11 = d["theorem_1_1_ii_overlap"]
+    assert t11["kappa_2_unbounded_above"] is True
+    assert t11["p_range_eps0"] == "(2, 3)"
     p = float(d["double_check_points"]["sample_p"])
-    assert 2.0 < p < 2.25
-    assert d["issue_2419_in_GH_window"]["inside_GH_window"] is False
+    p6 = float(d["double_check_points"]["sample_p_b6"])
+    assert 2.0 < p < 3.0
+    assert 2.25 < p6 < 3.0
+    assert d["issue_2419_in_GH_window"]["inside_theorem_1_1"] is False
+    assert d["issue_2419_in_GH_window"]["inside_theorem_1_2_finite_time"] is True
 
 
 def verify_t4_math(d: dict) -> None:
@@ -211,9 +224,9 @@ def verify_audit(a: dict) -> None:
         assert isinstance(e["discrepancy_metric"], (int, float))
     # Verify specific dynamic flags
     by_id = {e["id"]: e for e in cc}
-    for fid in ["AUD-01", "AUD-02", "AUD-03", "AUD-04", "AUD-05", "AUD-06", "AUD-08", "AUD-10"]:
+    for fid in ["AUD-01", "AUD-02", "AUD-03", "AUD-04", "AUD-05", "AUD-08", "AUD-10"]:
         assert by_id[fid]["status"] == "flagged", f"{fid} should be flagged"
-    for mid in ["AUD-07", "AUD-09", "AUD-11"]:
+    for mid in ["AUD-06", "AUD-07", "AUD-09", "AUD-11"]:
         assert by_id[mid]["status"] == "matches", f"{mid} should match"
 
 
@@ -304,12 +317,13 @@ def run_tamper_suite(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, audit: di
         ("T2_alpha0_status_flip", lambda: verify_t2_math(mut(t2, lambda c: c["alpha_threshold_table_J200"][0].__setitem__("status", "consistent_supercritical")))),
         ("T2_sub_NF_witness_broken", lambda: verify_t2_math(mut(t2, lambda c: c["sub_NF_condensate_witness"].__setitem__("balance_residual_k0", "1e-5")))),
         ("T2_H_IR_scoping_stripped", lambda: verify_t2_math(mut(t2, lambda c: c["scoping"].__setitem__("N_F_rates_and_p_lt_alpha_plus_5_3", "unconditional")))),
-        # T3 tamper tests (5)
+        # T3 tamper tests (6)
         ("T3_modulus_inv_flip", lambda: verify_t3_math(mut(t3, lambda c: c["dictionary"].__setitem__("modulus_strictly_invariant", False)))),
-        ("T3_T12_strong_flip", lambda: verify_t3_math(mut(t3, lambda c: c["theorem_1_2_disjointness"].__setitem__("covers_strong_driving_rho_to_0", True)))),
-        ("T3_min_rho_corrupt", lambda: verify_t3_math(mut(t3, lambda c: c["theorem_1_2_disjointness"]["branch_checks_L_1e6_delta_0p05"].__setitem__("min_rho_theorem_1_2", "1.0")))),
-        ("T3_d2_feasible_flip", lambda: verify_t3_math(mut(t3, lambda c: c["theorem_1_1_ii_overlap_d3_generic"].__setitem__("d_2_feasible", True)))),
-        ("T3_sample_p_out_of_band", lambda: verify_t3_math(mut(t3, lambda c: c["double_check_points"].__setitem__("sample_p", "2.5")))),
+        ("T3_T12_strong_flip", lambda: verify_t3_math(mut(t3, lambda c: c["theorem_1_2_analysis"].__setitem__("covers_strong_driving_varrho_to_0", False)))),
+        ("T3_min_Tkin_over_T_corrupt", lambda: verify_t3_math(mut(t3, lambda c: c["theorem_1_2_analysis"]["branch_checks_L_1e6_delta_0p05"].__setitem__("min_Tkin_over_T_theorem_1_2", "1.0")))),
+        ("T3_w1_varrho_corrupt", lambda: verify_t3_math(mut(t3, lambda c: c["theorem_1_2_analysis"]["witness_varrho_eq_1"].__setitem__("varrho_GH", "10.0")))),
+        ("T3_kappa2_cap_readded", lambda: verify_t3_math(mut(t3, lambda c: c["theorem_1_1_ii_overlap"].__setitem__("kappa_2_unbounded_above", False)))),
+        ("T3_sample_p_b6_out_of_band", lambda: verify_t3_math(mut(t3, lambda c: c["double_check_points"].__setitem__("sample_p_b6", "2.1")))),
         # T4 tamper tests (6)
         ("T4_margin_corrupt", lambda: verify_t4_math(mut(t4, lambda c: c["exponents"].__setitem__("d3_mass_KZ_margin", "1/6")))),
         ("T4_Ci_corrupt", lambda: verify_t4_math(mut(t4, lambda c: c["inverse_cascade_constants"].__setitem__("Ci_hypergeometric_80dps", "0.0758")))),
@@ -323,8 +337,9 @@ def run_tamper_suite(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, audit: di
         ("T5_2d_conv_broken", lambda: verify_t5_math(mut(t5, lambda c: c["lattice_counts_2d"][-1].__setitem__("rel_err_vs_3_over_4pi", "0.5")))),
         ("T5_sidon_false", lambda: verify_t5_math(mut(t5, lambda c: c["gaussian_wick_kurtosis"].__setitem__("sidon_4mode_exact_verified", False)))),
         ("T5_eps_max_zero", lambda: verify_t5_math(mut(t5, lambda c: c["double_check_points"].__setitem__("eps_max_5", "0")))),
-        # Audit tamper tests (3)
+        # Audit tamper tests (4)
         ("AUD_01_unflagged", lambda: verify_audit(mut(audit, lambda c: (c["checked_by_calculation"][0].__setitem__("status", "matches"), c["counts"].__setitem__("flagged", c["counts"]["flagged"] - 1), c["counts"].__setitem__("matches", c["counts"]["matches"] + 1))))),
+        ("AUD_06_falsely_flagged", lambda: verify_audit(mut(audit, lambda c: (c["checked_by_calculation"][5].__setitem__("status", "flagged"), c["counts"].__setitem__("flagged", c["counts"]["flagged"] + 1), c["counts"].__setitem__("matches", c["counts"]["matches"] - 1))))),
         ("AUD_count_mismatch", lambda: verify_audit(mut(audit, lambda c: c["counts"].__setitem__("flagged", 99)))),
         ("AUD_08_unflagged", lambda: verify_audit(mut(audit, lambda c: (c["checked_by_calculation"][7].__setitem__("status", "matches"), c["counts"].__setitem__("flagged", c["counts"]["flagged"] - 1), c["counts"].__setitem__("matches", c["counts"]["matches"] + 1))))),
     ]
@@ -429,7 +444,7 @@ def main() -> None:
     # 3. Independent ISO C++17 cross-check & convergence
     cpp_res = run_cpp_crosscheck(t1, t2, t3, t4, t5)
 
-    # 4. Adversarial tamper tests (34 total)
+    # 4. Adversarial tamper tests (38 total)
     n_tamper = run_tamper_suite(t1, t2, t3, t4, t5, audit)
 
     # 5. Refusal of -O and PYTHONOPTIMIZE=1 (literal exit code 2)

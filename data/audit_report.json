@@ -2,8 +2,8 @@
   "schema": "pc-697-audit/1",
   "counts": {
     "checked_by_calculation": 11,
-    "flagged": 8,
-    "matches": 3,
+    "flagged": 7,
+    "matches": 4,
     "manual_reading_only": 10
   },
   "checked_by_calculation": [
@@ -66,12 +66,12 @@
       "id": "AUD-06",
       "kind": "checked_by_calculation",
       "source": "arXiv:2407.10711v2",
-      "location": "p. 7, Theorem 1.2 Eq. (1.25) and p. 16 Eq. (2.35)",
-      "printed_claim": "Theorem 1.2 states 'the rest of the results in Theorem 1.1 hold' (including rho in (0,inf) and rho -> 0)",
-      "computed_value": "min_T rho(T) = L^(2*delta) = 3.981072 at L=1e6, delta=0.05 (rho -> +inf as L -> inf)",
-      "discrepancy_metric": 2.9810717055349727,
-      "status": "flagged",
-      "note": "Eq. (1.25) restricts Theorem 1.2 strictly to regime (iii) (rho >= L^{2*delta} -> inf), excluding Bedrossian's strong-driving regime rho -> 0 and balanced regime rho in (0,inf)."
+      "location": "p. 7, Theorem 1.2 Eqs. (1.24)-(1.25) and p. 16 Eq. (2.35)",
+      "printed_claim": "Theorem 1.2 states 'the rest of the results in Theorem 1.1 hold' (covering varrho in (0,inf) and varrho -> 0 on subcritical observation times T)",
+      "computed_value": "Consistent: (1.25) bounds T_kin/T >= L^(2*delta) = 3.981072, NOT varrho = T_kin/T_for; witnesses varrho=1 and varrho=L^(-3/5) satisfy (1.24)-(1.25) (max_resid=0.00e+00, T/T_for <= varrho*L^(-2*delta))",
+      "discrepancy_metric": 0.0,
+      "status": "matches",
+      "note": "Matches Theorem 1.2 as stated: earlier revision conflated observation time T with forcing time T_for = 1/nu. Both varrho = 1 (lambda=L^{-1/2}, nu=L^{-1}, T=L^{1/2-delta}) and strong-driving varrho -> 0 (sigma=L^{-1/2}, nu=L^{-6/5}, T=L^{3/10-delta}) satisfy (1.24)-(1.25) with T/T_for -> 0; varrho >= L^{2*delta} arises only if T >= T_for is additionally imposed."
     },
     {
       "id": "AUD-07",
@@ -112,10 +112,10 @@
       "source": "GitHub issue #2419 (and review #2426)",
       "location": "PC-697 accepted submission (lambda=n, sigma=n^{-12}, nu=n^{-25})",
       "printed_claim": "Strong driving, weak nonlinearity tests (2.4),(2.5),(2.9),(2.10), direct shell action <= C n^{-1/2} K^{-4}",
-      "computed_value": "p = 2.083333 in (2,3) (True); GH kappa_2 = 25 > 2 (outside GH: True); N_F^(-1)/lambda at n=16 = 4.0",
+      "computed_value": "p = 2.083333 in (2,3) (True); GH Thm 1.1: False (kappa_1=11), Thm 1.2 finite-time: True; N_F^(-1)/lambda at n=16 = 4.0",
       "discrepancy_metric": 4.0,
       "status": "flagged",
-      "note": "Consistent with Theorem 1 (p = 25/12 in (2,3), z = n^{-11}), but sits far outside Grande-Hani's finite-time kinetic window (kappa_2=25 vs d=2); under the heuristic pure-KZ scale N_F ~ (nu/sigma^2)^{3/2} (not implied by (2.2)+(6.2)+shell bounds alone), N_F^{-1} ~ n^{3/2} >> lambda = n for D = 1 - Delta."
+      "note": "Consistent with Theorem 1 (p = 25/12 in (2,3), z = n^{-11}). Outside Grande-Hani Theorem 1.1 because kappa_1 = 11 != 1 + eps/2 - (and above d/2 = 1), NOT because kappa_2 = 25 > 2; inside Theorem 1.2's finite-time window (T_kin = L^{22} >> L^{2+2*delta}, T/T_for <= L^{-23-delta} -> 0). Under the heuristic pure-KZ scale N_F ~ (nu/sigma^2)^{3/2} (not implied by (2.2)+(6.2)+shell bounds alone), N_F^{-1} ~ n^{3/2} >> lambda = n for D = 1 - Delta."
     },
     {
       "id": "AUD-11",
