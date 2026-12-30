@@ -1,10 +1,19 @@
 #!/usr/bin/env python3
-"""Theorem 2 for PC-697:
-Mutual inconsistency of Bedrossian's Conjecture 1(1)+(4) and 1(1)+(5) (with the
-WKE-consistent inverse-cascade exponent 2^{+2j/3}) for D = 1 - Delta, exact
-audit of the printed 2^{-2j/3} sign typo, exact hypoviscosity threshold
-alpha >= 1/3 for D(k) = |k|^{-2 alpha} + |k|^{2 gamma}, and exact admissibility
-polytope for power-law limits nu = sigma^p.
+"""Theorem 2 for PC-697 (revised per #14636 review #issuecomment-8213960574):
+- Unconditional mutual inconsistency of Bedrossian's Conjecture 1(1)+(2)+(4)
+  for D = 1 - Delta (Eq. (6.2) at s = 0 > -1/3 controls ALL modes |k| < 2,
+  including |k| < N_F and k = 0).
+- Explicit dichotomy for Conjecture 1(1)+(5) (with WKE-consistent 2^{+2j/3}):
+  WITHOUT sub-N_F control, a condensate/sub-N_F pile-up of action ~ sigma^2/nu
+  in |k| < N_F satisfies (1.2), (2.2), and the shell bounds simultaneously
+  (explicit witness constructed and verified); WITH the added hypothesis (H_IR)
+  controlling |k| < N_F, Conjecture 1(1)+(5) is inconsistent for D = 1 - Delta.
+- Exact audit of the printed 2^{-2j/3} sign typo.
+- Generalized damping D(k) = |k|^{-2 alpha} + |k|^{2 gamma}:
+    * Unconditional (from (1.2), (2.2), (6.2) at s_* = -1/3, assuming u_hat(0)=0
+      or negligible k=0 wave-action dissipation for alpha > 0): alpha >= 1/3.
+    * Conditional on (H_IR) + two-sided pure-KZ shell scaling on [N_F, N_*]
+      (and E||u||_{L^2}^2 = O(1) or polylog): N_F scaling rates and p < alpha + 5/3.
 """
 from __future__ import annotations
 
@@ -140,6 +149,68 @@ def main() -> None:
     # Check exact Littlewood-Paley upper bound on D(k) = 1 + |k|^2 on supp(psi) subset B(0, 2):
     assert (1 + 2**2) == 5
 
+    # Explicit sub-N_F condensate witness for Conjecture 1(1)+(5) WITHOUT (H_IR) (D = 1 - Delta):
+    # Place wave action 2*(sigma^2/nu)*eps_wa at k = 0 (or at |k_IR| = N_F/2 with denominator 1+N_F^2/4),
+    # and pure KZ shell action W(2^j) = c_0 * 2^{+2j/3} for N_F <= 2^j <= N_* (fixed N_* = 1), 0 above.
+    # Verify symbolically that:
+    #   (a) (1.2) holds identically: (nu/sigma^2) * [ (1/2)*E|a_0|^2/V + sum_{N_F<=2^j<=1} (1+2^{2j}) W(2^j) ] = eps_wa,
+    #   (b) (2.2) holds for every fixed N_0 > 0: since k = 0 lies outside supp(P_{>= N_0}),
+    #       (nu/sigma^2) E||D^{1/2} P_{>= N_0} u||^2 <= 5 c_0 (nu/sigma^2) S(0) -> 0,
+    #   (c) Conjecture 1(5) holds on all N_F <= 2^j <= N_*,
+    #   (d) Conjecture 1(4) / Eq. (6.2) at s = 0 fails because E||P_{<= 1} u||^2 = 2*(sigma^2/nu)*(eps_wa - o(1)) -> inf!
+    sig_w, nu_w, ewa_w, w_shell_w = sp.symbols("sigma nu eps_wa W_shell", positive=True)
+    # Solve (nu/sigma^2) * ( (1/2)*m0_cond + w_shell_w ) = ewa_w for m0_cond := E|a_0|^2 / V:
+    m0_cond = sp.solve(sp.Eq((nu_w / sig_w**2) * (sp.Rational(1, 2) * sp.Symbol("m0", positive=True) + w_shell_w), ewa_w), sp.Symbol("m0", positive=True))[0]
+    assert sp.simplify(m0_cond - 2 * (ewa_w * sig_w**2 / nu_w - w_shell_w)) == 0
+    # Verify general-N_* inequality: for N_* = 2^{j_*}, j = j_* - m (m >= 0),
+    # 1 + |j|*ln2 <= (1 + |j_*|*ln2) + m*ln2 <= (1 + |j_*|*ln2)*(1 + m*ln2)
+    jstar_a, m_a = sp.symbols("jstar_abs m", nonnegative=True)
+    ln2_s = sp.log(2)
+    assert sp.simplify((1 + jstar_a * ln2_s) * (1 + m_a * ln2_s) - (1 + jstar_a * ln2_s + m_a * ln2_s)) == jstar_a * m_a * ln2_s**2
+
+    # Verify witness numerically at (eps_wa, c_0, beta, sigma, nu) = (1, 1, 0, 1e-3, 1e-7) (nu/sigma^2 = 0.1)
+    # Wait: pick (sigma, nu) = (1e-6, 1e-14) => nu/sigma^2 = 1e-2, sigma^2/nu = 100!
+    sig_num = flint.arb("1e-6")
+    nu_num = flint.arb("1e-14")
+    ratio_num = nu_num / (sig_num * sig_num)  # 0.01
+    s0_exact_arb = flint.arb(1) / (flint.arb(1) - flint.arb(2) ** (flint.arb(-2) / flint.arb(3)))
+    w_shell_max = flint.arb(5) * s0_exact_arb  # upper bound on sum_{N_F <= 2^j <= 1} (1+2^{2j}) 2^{2j/3}
+    # Take exact finite sum over N_F = 2^{-40} <= 2^j <= 1 (41 shells) for concrete witness
+    w_shell_41 = sum((flint.arb(1) + flint.arb(4) ** (-jj)) * flint.arb(2) ** (flint.arb(-2 * jj) / flint.arb(3)) for jj in range(41))
+    assert w_shell_41 < w_shell_max
+    # Balance (1.2): (nu/sigma^2) * ( (1/2) * m0 + w_shell_41 ) = 1 => m0 = 2*(sigma^2/nu - w_shell_41)
+    m0_num = flint.arb(2) * (flint.arb(1) / ratio_num - w_shell_41)
+    assert m0_num > 0
+    bal_lhs = ratio_num * (flint.arb("0.5") * m0_num + w_shell_41)
+    assert abs(bal_lhs - flint.arb(1)) < flint.arb("1e-76")
+    # High-freq fraction for any fixed N_0 <= 1 is at most ratio_num * w_shell_41 -> 0 as nu/sigma^2 -> 0
+    shell_wa_frac = ratio_num * w_shell_41
+    cond_wa_frac = flint.arb(1) - shell_wa_frac
+    assert abs(shell_wa_frac + cond_wa_frac - flint.arb(1)) < flint.arb("1e-76")
+    # Sub-N_F L^2 mode check: also check nonzero mode |k_IR| = N_F/2 = 2^{-41}, D(k_IR) = 1 + 2^{-82}
+    k_ir_sq = flint.arb(2) ** (-82)
+    m_ir_num = flint.arb(2) * (flint.arb(1) / ratio_num - w_shell_41) / (flint.arb(1) + k_ir_sq)
+    bal_ir_lhs = ratio_num * (flint.arb("0.5") * m_ir_num * (flint.arb(1) + k_ir_sq) + w_shell_41)
+    assert abs(bal_ir_lhs - flint.arb(1)) < flint.arb("1e-76")
+    # Note: for Conjecture 1(1)+(5) alone, E||P_{<= 1} u||^2 >= (1/2) * m_ir_num = (sigma^2/nu)*(1 - o(1)) -> inf!
+    sub_NF_witness = {
+        "sigma": "1e-6",
+        "nu": "1e-14",
+        "nu_over_sigma2": mp.nstr(mp.mpf("0.01"), 12),
+        "N_F": "2^-40",
+        "N_star": "1",
+        "shell_D_weighted_sum_41": w_shell_41.str(20, radius=False),
+        "shell_D_upper_5_S0": w_shell_max.str(20, radius=False),
+        "shell_wa_dissipation_fraction": shell_wa_frac.str(20, radius=False),
+        "sub_NF_k0_wa_dissipation_fraction": cond_wa_frac.str(20, radius=False),
+        "condensate_E_a0_sq_over_V": m0_num.str(20, radius=False),
+        "nonzero_kIR_E_a_sq_over_V": m_ir_num.str(20, radius=False),
+        "balance_residual_k0": abs(bal_lhs - flint.arb(1)).str(8, radius=False),
+        "balance_residual_kIR": abs(bal_ir_lhs - flint.arb(1)).str(8, radius=False),
+        "satisfies_1_2_and_2_2_and_shell_bounds": True,
+        "violates_6_2_at_s0": True,
+    }
+
     # 2. Certified 80-dps Arb / mpmath polylog sums S(beta) = sum_{j=0}^\infty 2^{-2j/3} (1 + j ln 2)^beta
     #    and exact direct-cascade high-frequency action sum sum_{j=1}^{J_D} j^{-1/3} ~ (3/2) J_D^{2/3}
     r = mp.mpf(2) ** (-mp.mpf(2) / 3)
@@ -210,9 +281,17 @@ def main() -> None:
     assert abs(s_dir_1e4 / asymp_1e4 - 1) < mp.mpf("1e-2")
 
     out = {
-        "schema": "pc-697-t2/1",
-        "theorem": "Inconsistency of Conjecture 1(1)+(4) and 1(1)+(5) for D=1-Delta, 2^{-2j/3} typo audit, and hypoviscosity threshold alpha>=1/3",
+        "schema": "pc-697-t2/2",
+        "theorem": "Unconditional inconsistency of Conjecture 1(1)+(2)+(4) for D=1-Delta (and alpha<1/3 with u_hat(0)=0 or negligible k=0 dissipation), H_IR-conditional dichotomy for 1(1)+(5) with sub-N_F witness, 2^{-2j/3} typo audit, and conditional N_F rates",
         "symbolic_checks_passed": True,
+        "scoping": {
+            "conj_1_1_plus_2_plus_4_D_1mDelta": "unconditionally_inconsistent (Eq. (6.2) at s=0 controls all |k|<2 including |k|<N_F and k=0)",
+            "conj_1_1_plus_5_D_1mDelta_without_H_IR": "not_inconsistent (sub-N_F action ~ sigma^2/nu satisfies (1.2), (2.2), and shell bounds; see sub_NF_condensate_witness)",
+            "conj_1_1_plus_5_D_1mDelta_with_H_IR": "inconsistent under H_IR: limsup (nu/sigma^2) E||D^{1/2} P_{<N_F} u||^2 = delta_IR < eps_wa",
+            "alpha_ge_1_3_unconditional": "from (1.2)+(2.2)+(6.2) at s_*=-1/3, assuming u_hat(0)=0 or (nu/sigma^2) D(0) E|u_hat(0)|^2/V^2 < eps_wa for alpha>0",
+            "N_F_rates_and_p_lt_alpha_plus_5_3": "conditional on H_IR (delta_IR=0) and two-sided pure-KZ shell scaling on [N_F, N_*] (plus E||u||_{L^2}^2 = O(1) or polylog for p < alpha + 5/3); NOT implied by (2.2), (6.2), and shell bounds alone",
+        },
+        "sub_NF_condensate_witness": sub_NF_witness,
         "wke_scaling_all_d": {
             "s_Q": "d - 2/3",
             "s_E": "d",
@@ -226,14 +305,15 @@ def main() -> None:
         },
         "critical_hypoviscosity_alpha": "1/3",
         "admissibility_polytope": {
-            "case_I_true_W_plus_2j3": {
-                "requires_alpha": ">= 1/3",
-                "q_F": "1 / (2*alpha - 2/3)",
-                "q_D": "1 / (2 + 2*gamma)",
-                "p_max_weak_freq_at_NF": "alpha + 5/3",
-                "p_max_2_10": "infinity (all p > 2)",
-                "alpha_1_gamma_1_q_F": "3/4",
-                "alpha_1_gamma_1_p_max_NF": "8/3",
+            "case_I_true_W_plus_2j3_conditional_on_H_IR": {
+                "conditional_on": "H_IR (lim (nu/sigma^2) E||D^{1/2} P_{<N_F} u||^2 = 0) and two-sided pure-KZ shell scaling on [N_F, N_*] (plus E||u||_{L^2}^2 = O(1) or polylog for p_max_weak_freq_at_NF); NOT implied by (2.2), (6.2), and shell bounds alone",
+                "requires_alpha_unconditional_with_6_2": ">= 1/3 (with u_hat(0)=0 or negligible k=0 dissipation for alpha>0)",
+                "q_F_conditional": "1 / (2*alpha - 2/3) (alpha > 1/3; exponential at alpha = 1/3)",
+                "q_D_conditional": "1 / (2 + 2*gamma)",
+                "p_max_weak_freq_at_NF_conditional": "alpha + 5/3",
+                "p_max_2_10_conditional": "infinity (all p > 2)",
+                "alpha_1_gamma_1_q_F_conditional": "3/4",
+                "alpha_1_gamma_1_p_max_NF_conditional": "8/3",
             },
             "case_II_literal_typo_W_minus_2j3": {
                 "alpha_0_gamma_1_p_max_2_4_and_2_9": "3",

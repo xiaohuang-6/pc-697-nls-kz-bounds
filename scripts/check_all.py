@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Master verification, C++17 cross-check, manifest check, hygiene check,
-and 34-test adversarial tamper suite for PC-697.
+and 36-test adversarial tamper suite for PC-697.
 """
 from __future__ import annotations
 
@@ -135,6 +135,20 @@ def verify_t2_math(d: dict) -> None:
     assert d["alpha_threshold_table_J200"][0]["status"] == "inconsistent_finite_sum"
     assert d["alpha_threshold_table_J200"][2]["status"] == "critical_log_divergent"
     assert d["alpha_threshold_table_J200"][4]["status"] == "consistent_supercritical"
+    # Verify explicit sub-N_F condensate witness and H_IR scoping (repair of #14636 review)
+    sc = d["scoping"]
+    assert "H_IR" in sc["conj_1_1_plus_5_D_1mDelta_with_H_IR"]
+    assert "not_inconsistent" in sc["conj_1_1_plus_5_D_1mDelta_without_H_IR"]
+    assert "conditional on H_IR" in sc["N_F_rates_and_p_lt_alpha_plus_5_3"]
+    w = d["sub_NF_condensate_witness"]
+    assert w["satisfies_1_2_and_2_2_and_shell_bounds"] is True
+    assert w["violates_6_2_at_s0"] is True
+    assert float(w["balance_residual_k0"]) < 1e-70
+    assert float(w["balance_residual_kIR"]) < 1e-70
+    assert float(w["shell_D_weighted_sum_41"]) < float(w["shell_D_upper_5_S0"])
+    f_sh = float(w["shell_wa_dissipation_fraction"])
+    f_c = float(w["sub_NF_k0_wa_dissipation_fraction"])
+    assert 0.0 < f_sh < 0.2 and abs(f_sh + f_c - 1.0) < 1e-13
 
 
 def verify_t3_math(d: dict) -> None:
@@ -288,6 +302,8 @@ def run_tamper_suite(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, audit: di
         ("T2_S0_corrupt", lambda: verify_t2_math(mut(t2, lambda c: c["polylog_inverse_sums_S_beta"].__setitem__("0", "2.7")))),
         ("T2_S2_corrupt", lambda: verify_t2_math(mut(t2, lambda c: c["polylog_inverse_sums_S_beta"].__setitem__("2", "10.0")))),
         ("T2_alpha0_status_flip", lambda: verify_t2_math(mut(t2, lambda c: c["alpha_threshold_table_J200"][0].__setitem__("status", "consistent_supercritical")))),
+        ("T2_sub_NF_witness_broken", lambda: verify_t2_math(mut(t2, lambda c: c["sub_NF_condensate_witness"].__setitem__("balance_residual_k0", "1e-5")))),
+        ("T2_H_IR_scoping_stripped", lambda: verify_t2_math(mut(t2, lambda c: c["scoping"].__setitem__("N_F_rates_and_p_lt_alpha_plus_5_3", "unconditional")))),
         # T3 tamper tests (5)
         ("T3_modulus_inv_flip", lambda: verify_t3_math(mut(t3, lambda c: c["dictionary"].__setitem__("modulus_strictly_invariant", False)))),
         ("T3_T12_strong_flip", lambda: verify_t3_math(mut(t3, lambda c: c["theorem_1_2_disjointness"].__setitem__("covers_strong_driving_rho_to_0", True)))),

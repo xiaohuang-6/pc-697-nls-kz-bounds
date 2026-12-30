@@ -96,7 +96,7 @@ def main() -> None:
         f"alpha_min = {alpha_min:.6f} > {alpha_default:.1f}; sum_{{j>=0}} 2^(-2j/3) = {s0_sum:.6f} < inf forces eps_wa -> 0",
         alpha_min - alpha_default,
         alpha_default < alpha_min,
-        "Mutual inconsistency of Conjecture 1(1)+(4) (and 1(1)+(5) with 2^{+2j/3}) for D = 1 - Delta; hypoviscosity alpha >= 1/3 is required.",
+        "Mutual inconsistency of Conjecture 1(1)+(2)+(4) for D = 1 - Delta (unconditional; Eq. (6.2) at s=0 controls |k|<N_F and k=0); hypoviscosity alpha >= 1/3 required (with u_hat(0)=0 or negligible k=0 dissipation for alpha>0). Conjecture 1(1)+(5) with 2^{+2j/3} is inconsistent only under added sub-N_F control (H_IR); without (H_IR), sub-N_F action ~ sigma^2/nu satisfies (1.2), (2.2), and shell bounds.",
     )
 
     # AUD-04: Bedrossian 2306.03251v2 p. 19 heuristic sigma << |log nu|^{-1} vs Theorem 1 nu >> sigma^3
@@ -198,7 +198,7 @@ def main() -> None:
         f"p = {p_2419:.6f} in (2,3) ({in_23}); GH kappa_2 = 25 > 2 (outside GH: {not in_gh}); N_F^(-1)/lambda at n=16 = {nf_inv_lam_16:.1f}",
         nf_inv_lam_16,
         (not in_23) or (nf_inv_lam_16 > 1.0),
-        "Consistent with Theorem 1 (p = 25/12 in (2,3), z = n^{-11}), but sits far outside Grande-Hani's finite-time kinetic window (kappa_2=25 vs d=2) and has N_F^{-1} ~ n^{3/2} >> lambda = n for D = 1 - Delta.",
+        "Consistent with Theorem 1 (p = 25/12 in (2,3), z = n^{-11}), but sits far outside Grande-Hani's finite-time kinetic window (kappa_2=25 vs d=2); under the heuristic pure-KZ scale N_F ~ (nu/sigma^2)^{3/2} (not implied by (2.2)+(6.2)+shell bounds alone), N_F^{-1} ~ n^{3/2} >> lambda = n for D = 1 - Delta.",
     )
 
     # AUD-11: #1300 (Kangqiao Liu) moment-preserving construction checked via Vandermonde nullspace
